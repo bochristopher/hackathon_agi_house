@@ -1,0 +1,27 @@
+# -- Core --
+python-dotenv
+requests
+httpx
+pydantic
+
+# -- AI / LLM --
+openai
+anthropic
+langchain
+langchain-openai
+langchain-anthropic
+langchain-community
+
+# -- Web Framework (pick one, both included for flexibility) --
+fastapi
+uvicorn[standard]
+# flask
+
+# -- UI (pick one) --
+# streamlit
+gradio
+
+# -- Utilities --
+rich
+typer
+numpy

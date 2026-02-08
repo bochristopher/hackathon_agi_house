@@ -1,0 +1,26 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: hackathon_agi_house
+    volumes:
+      # Mount source code for live editing
+      - .:/app
+      # Persist pip packages across rebuilds
+      - pip-cache:/root/.cache/pip
+    ports:
+      - "8000:8000"   # FastAPI / Flask
+      - "8501:8501"   # Streamlit
+      - "7860:7860"   # Gradio
+      - "8888:8888"   # Jupyter
+    env_file:
+      - .env
+    stdin_open: true   # Keep STDIN open (docker attach)
+    tty: true          # Allocate pseudo-TTY
+    restart: unless-stopped
+    # Uncomment below if you need access to host network (e.g. robot APIs)
+    # network_mode: host
+
+volumes:
+  pip-cache:
